@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KaalAurKatha — काल और कथा</title>
+<meta name="description" content="KaalAurKatha — Bringing ancient Indian mythology to life through cinematic AI storytelling.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+Devanagari:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-light:#E8CC7A;--gold-dim:#7A6328;
+  --teal:#1A6B6B;--teal-bright:#2AADA8;
+  --deep:#060A0F;--deep2:#0A1018;--surface:#0E1622;--surface2:#141E2E;
+  --text-primary:#F0E8D0;--text-muted:#8A7F6A;--accent-red:#8B2020;
+}
+html{scroll-behavior:smooth;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{background:var(--deep);color:var(--text-primary);font-family:'Cormorant Garamond',serif;overflow-x:hidden;min-height:100vh}
+
+/* FEATHER SCROLL */
+#feather-container{position:fixed;right:18px;top:0;width:36px;height:100vh;z-index:1000;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+#scroll-track{position:absolute;top:40px;bottom:40px;width:1px;background:linear-gradient(to bottom,transparent,rgba(201,168,76,0.2),transparent)}
+#feather-svg{position:absolute;top:40px;width:32px;height:52px;transform-origin:50% 10%;transition:top 0.05s linear;filter:drop-shadow(0 0 6px rgba(42,173,168,0.5))}
+#logo-bottom{position:absolute;bottom:20px;width:36px;height:36px;opacity:0.3;transition:opacity 0.4s}
+#logo-top{position:absolute;top:8px;width:36px;height:36px;opacity:0.6;transition:opacity 0.4s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(6,10,15,0.95),transparent);backdrop-filter:blur(8px)}
+.nav-logo{font-family:'Cinzel',serif;font-size:18px;color:var(--gold);letter-spacing:3px;text-decoration:none}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--text-muted);text-decoration:none;letter-spacing:2px;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.nav-hamburger span{width:22px;height:1px;background:var(--gold);transition:all 0.3s}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(26,107,107,0.15) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(139,32,32,0.08) 0%,transparent 50%),linear-gradient(180deg,#060A0F 0%,#0A1018 100%)}
+.hero-particles{position:absolute;inset:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;animation:float-particle linear infinite;opacity:0}
+.hero-content{position:relative;text-align:center;padding:0 20px;z-index:2}
+.hero-eyebrow{font-family:'Noto Sans Devanagari',sans-serif;font-size:13px;color:var(--teal-bright);letter-spacing:6px;margin-bottom:24px;opacity:0.8}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(48px,8vw,96px);font-weight:700;color:var(--gold);line-height:1;letter-spacing:4px;margin-bottom:8px;text-shadow:0 0 60px rgba(201,168,76,0.3)}
+.hero-subtitle-deva{font-family:'Noto Sans Devanagari',sans-serif;font-size:clamp(18px,3vw,28px);color:var(--text-muted);font-weight:300;margin-bottom:24px;letter-spacing:2px}
+.hero-tagline{font-size:clamp(14px,2vw,18px);color:var(--text-primary);font-style:italic;opacity:0.7;margin-bottom:48px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.8}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:14px 36px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Cinzel',serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all 0.3s}
+.btn-primary:hover{color:var(--deep);background:var(--gold)}
+.btn-secondary{padding:14px 36px;background:rgba(42,173,168,0.1);border:1px solid var(--teal-bright);color:var(--teal-bright);font-family:'Cinzel',serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all 0.3s}
+.btn-secondary:hover{background:rgba(42,173,168,0.25)}
+.hero-scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0.5}
+.hero-scroll-hint span{font-size:11px;letter-spacing:4px;color:var(--text-muted);text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scroll-pulse 2s ease-in-out infinite}
+
+/* SECTIONS */
+section{position:relative;padding:100px 0}
+.section-inner{max-width:1100px;margin:0 auto;padding:0 40px}
+.section-label{font-family:'Noto Sans Devanagari',sans-serif;font-size:11px;letter-spacing:6px;color:var(--teal-bright);text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(28px,4vw,48px);color:var(--gold);font-weight:600;line-height:1.2;margin-bottom:16px}
+.section-desc{font-size:18px;color:var(--text-muted);font-style:italic;line-height:1.8;max-width:600px}
+.divider{width:80px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:20px 0 40px}
+
+/* ABOUT */
+#about{background:var(--deep2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:20px}
+.about-text p{font-size:17px;line-height:1.9;color:var(--text-primary);opacity:0.85;margin-bottom:20px}
+.about-text .quote{font-style:italic;color:var(--teal-bright);font-size:16px;margin-top:8px}
+.milestones{display:flex;flex-direction:column;gap:16px}
+.milestone-card{border:1px solid rgba(201,168,76,0.15);padding:24px 28px;background:rgba(14,22,34,0.8);text-decoration:none;display:block;transition:border-color 0.3s,background 0.3s;position:relative;overflow:hidden}
+.milestone-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);opacity:0.5;transition:opacity 0.3s}
+.milestone-card:hover{border-color:rgba(201,168,76,0.4);background:rgba(20,30,46,0.9)}
+.milestone-card:hover::before{opacity:1}
+.milestone-card.teal-accent::before{background:var(--teal-bright)}
+.milestone-card.teal-accent{border-color:rgba(42,173,168,0.15)}
+.milestone-card.teal-accent:hover{border-color:rgba(42,173,168,0.4)}
+.milestone-top{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.milestone-num{font-family:'Cinzel',serif;font-size:32px;color:var(--gold);line-height:1}
+.milestone-card.teal-accent .milestone-num{color:var(--teal-bright)}
+.milestone-period{font-size:12px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase}
+.milestone-desc{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:14px}
+.milestone-link{display:inline-flex;align-items:center;gap:6px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;text-decoration:none}
+.milestone-card.teal-accent .milestone-link{color:var(--teal-bright)}
+.milestone-link svg{width:12px;height:12px;transition:transform 0.2s}
+.milestone-card:hover .milestone-link svg{transform:translateX(3px)}
+
+/* MEMBERSHIP */
+#membership{background:var(--deep)}
+.membership-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.12);margin-top:60px}
+.membership-card{background:var(--deep);padding:48px 36px;position:relative;transition:background 0.3s}
+.membership-card.featured{background:var(--surface)}
+.membership-card.featured::before{content:'सर्वश्रेष्ठ';position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--deep);font-family:'Noto Sans Devanagari',sans-serif;font-size:10px;letter-spacing:2px;padding:5px 20px;white-space:nowrap}
+.tier-badge{display:inline-block;font-family:'Noto Sans Devanagari',sans-serif;font-size:10px;letter-spacing:4px;color:var(--teal-bright);text-transform:uppercase;margin-bottom:8px}
+.tier-name{font-family:'Cinzel',serif;font-size:24px;color:var(--text-primary);margin-bottom:4px}
+.tier-hindi{font-family:'Noto Sans Devanagari',sans-serif;font-size:14px;color:var(--text-muted);margin-bottom:24px}
+.tier-price{margin-bottom:32px}
+.tier-price .amount{font-family:'Cinzel',serif;font-size:42px;color:var(--gold)}
+.tier-price .period{font-size:14px;color:var(--text-muted);letter-spacing:1px}
+.tier-perks{list-style:none;margin-bottom:40px}
+.tier-perks li{padding:10px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:15px;color:var(--text-primary);opacity:0.85;display:flex;align-items:center;gap:12px}
+.tier-perks li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal-bright);flex-shrink:0}
+.tier-perks li.dim{opacity:0.35}
+.tier-perks li.dim::before{background:var(--text-muted)}
+.btn-tier{display:block;width:100%;padding:14px;text-align:center;background:transparent;border:1px solid rgba(201,168,76,0.4);color:var(--gold);font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all 0.3s}
+.btn-tier:hover{background:var(--gold);color:var(--deep)}
+.btn-tier.featured-btn{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.btn-tier.featured-btn:hover{background:var(--gold-light)}
+
+/* STORE */
+#store{background:var(--deep2)}
+.store-tabs{display:flex;gap:0;border:1px solid rgba(201,168,76,0.2);width:fit-content;margin:40px 0}
+.tab-btn{padding:12px 28px;background:transparent;border:none;color:var(--text-muted);font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.3s;border-right:1px solid rgba(201,168,76,0.2)}
+.tab-btn:last-child{border-right:none}
+.tab-btn.active{background:rgba(201,168,76,0.12);color:var(--gold)}
+.packs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.12)}
+.pack-card{background:var(--deep2);padding:36px 32px;position:relative;transition:background 0.3s;cursor:pointer}
+.pack-card:hover{background:var(--surface)}
+.pack-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;margin-bottom:20px}
+.pack-badge.free{background:rgba(42,173,168,0.15);color:var(--teal-bright);border:1px solid rgba(42,173,168,0.3)}
+.pack-badge.paid{background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.25)}
+.pack-badge.bundle{background:rgba(139,32,32,0.2);color:#E08080;border:1px solid rgba(139,32,32,0.3)}
+.pack-name{font-family:'Cinzel',serif;font-size:18px;color:var(--text-primary);margin-bottom:6px}
+.pack-name-hindi{font-family:'Noto Sans Devanagari',sans-serif;font-size:13px;color:var(--text-muted);margin-bottom:16px}
+.pack-desc{font-size:14px;line-height:1.7;color:var(--text-muted);margin-bottom:24px}
+.pack-items{list-style:none;margin-bottom:28px}
+.pack-items li{font-size:13px;color:var(--text-primary);opacity:0.7;padding:5px 0;border-bottom:1px solid rgba(201,168,76,0.06);display:flex;align-items:center;gap:8px}
+.pack-items li::before{content:'›';color:var(--gold);font-size:16px}
+.pack-price{display:flex;align-items:baseline;gap:8px;margin-bottom:20px}
+.pack-price .price{font-family:'Cinzel',serif;font-size:28px;color:var(--gold)}
+.pack-price .free-label{font-family:'Cinzel',serif;font-size:20px;color:var(--teal-bright)}
+.btn-pack{width:100%;padding:12px;background:transparent;border:1px solid rgba(201,168,76,0.35);color:var(--gold);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+.btn-pack:hover{background:var(--gold);color:var(--deep)}
+.btn-pack.free-btn{border-color:rgba(42,173,168,0.4);color:var(--teal-bright)}
+.btn-pack.free-btn:hover{background:var(--teal-bright);color:var(--deep)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(6,10,15,0.92);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid rgba(201,168,76,0.25);padding:48px;max-width:480px;width:90%;position:relative}
+.modal-close{position:absolute;top:16px;right:20px;background:none;border:none;color:var(--text-muted);font-size:24px;cursor:pointer}
+.modal-title{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);margin-bottom:6px}
+.modal-subtitle{font-size:14px;color:var(--text-muted);margin-bottom:32px;font-style:italic}
+.modal label{display:block;font-size:12px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px}
+.modal input{width:100%;padding:14px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);color:var(--text-primary);font-family:'Cormorant Garamond',serif;font-size:16px;margin-bottom:20px;outline:none;transition:border-color 0.3s}
+.modal input:focus{border-color:var(--gold)}
+.modal-price{font-family:'Cinzel',serif;font-size:28px;color:var(--gold);margin-bottom:24px}
+.btn-pay{width:100%;padding:16px;background:var(--gold);border:none;color:var(--deep);font-family:'Cinzel',serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+.btn-pay:hover{background:var(--gold-light)}
+.modal-note{font-size:12px;color:var(--text-muted);text-align:center;margin-top:16px;font-style:italic}
+
+/* COMMUNITY */
+#social{background:var(--deep)}
+.social-connect{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:20px}
+.social-card{padding:40px;border:1px solid rgba(201,168,76,0.12);background:var(--deep2);text-decoration:none;display:block;transition:border-color 0.3s,background 0.3s}
+.social-card:hover{border-color:rgba(201,168,76,0.35);background:var(--surface)}
+.social-card.teal{border-color:rgba(42,173,168,0.12)}
+.social-card.teal:hover{border-color:rgba(42,173,168,0.35)}
+.social-card h3{font-family:'Cinzel',serif;font-size:18px;color:var(--gold);margin-bottom:12px}
+.social-card.teal h3{color:var(--teal-bright)}
+.social-card p{font-size:15px;color:var(--text-muted);line-height:1.8;margin-bottom:20px}
+.social-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.social-card.teal .social-tag{color:var(--teal-bright)}
+.social-tag svg{width:12px;height:12px}
+
+/* FOOTER */
+footer{background:var(--deep2);border-top:1px solid rgba(201,168,76,0.1);padding:60px 0 32px}
+.footer-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px}
+.footer-brand .brand-name{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);letter-spacing:3px;margin-bottom:12px}
+.footer-brand .brand-deva{font-family:'Noto Sans Devanagari',sans-serif;font-size:13px;color:var(--text-muted);margin-bottom:16px;display:block}
+.footer-brand p{font-size:14px;color:var(--text-muted);line-height:1.8;max-width:280px}
+.footer-col h4{font-family:'Cinzel',serif;font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:20px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{font-size:14px;color:var(--text-muted);text-decoration:none;transition:color 0.3s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{max-width:1100px;margin:40px auto 0;padding:20px 40px 0;border-top:1px solid rgba(201,168,76,0.08);display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{font-size:12px;color:var(--text-muted);letter-spacing:1px}
+
+/* FLAME DIVIDER */
+.flame-divider{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);position:relative}
+.flame-divider::after{content:'॥';position:absolute;left:50%;transform:translateX(-50%);top:-10px;background:var(--deep);padding:0 12px;font-family:'Noto Sans Devanagari',sans-serif;color:var(--gold-dim);font-size:14px}
+#about .flame-divider::after,#membership .flame-divider::after{background:var(--deep2)}
+
+/* ANIMATIONS */
+@keyframes float-particle{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh) rotate(360deg);opacity:0}}
+@keyframes scroll-pulse{0%,100%{opacity:0.3;transform:scaleY(0.8)}50%{opacity:1;transform:scaleY(1)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .membership-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .social-connect{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .packs-grid{grid-template-columns:1fr}
+  .store-tabs{flex-wrap:wrap}
+  .section-inner{padding:0 20px}
+  section{padding:70px 0}
+  .membership-card{padding:36px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- FEATHER SCROLL INDICATOR -->
+<div id="feather-container">
+  <div id="scroll-track"></div>
+  <svg id="logo-top" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="40" cy="55" rx="18" ry="10" fill="rgba(42,173,168,0.3)" stroke="#2AADA8" stroke-width="0.5"/>
+    <path d="M40 10 Q45 25 48 40 Q44 50 40 55 Q36 50 32 40 Q35 25 40 10Z" fill="rgba(42,173,168,0.4)" stroke="#2AADA8" stroke-width="1"/>
+    <ellipse cx="40" cy="54" rx="5" ry="5" fill="#C9A84C" opacity="0.8"/>
+  </svg>
+  <svg id="feather-svg" viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="eyeGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#060A0F"/>
+        <stop offset="40%" stop-color="#1A6B6B"/>
+        <stop offset="70%" stop-color="#2AADA8"/>
+        <stop offset="100%" stop-color="#C9A84C"/>
+      </radialGradient>
+    </defs>
+    <line x1="20" y1="4" x2="20" y2="58" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M20 8 Q10 12 6 20" fill="none" stroke="#2AADA8" stroke-width="0.7" opacity="0.8"/>
+    <path d="M20 12 Q9 17 5 26" fill="none" stroke="#2AADA8" stroke-width="0.7" opacity="0.7"/>
+    <path d="M20 16 Q8 22 5 32" fill="none" stroke="#1A6B6B" stroke-width="0.7" opacity="0.6"/>
+    <path d="M20 20 Q8 26 6 36" fill="none" stroke="#1A6B6B" stroke-width="0.7" opacity="0.5"/>
+    <path d="M20 24 Q9 29 8 38" fill="none" stroke="#2AADA8" stroke-width="0.6" opacity="0.4"/>
+    <path d="M20 8 Q30 12 34 20" fill="none" stroke="#2AADA8" stroke-width="0.7" opacity="0.8"/>
+    <path d="M20 12 Q31 17 35 26" fill="none" stroke="#2AADA8" stroke-width="0.7" opacity="0.7"/>
+    <path d="M20 16 Q32 22 35 32" fill="none" stroke="#1A6B6B" stroke-width="0.7" opacity="0.6"/>
+    <path d="M20 20 Q32 26 34 36" fill="none" stroke="#1A6B6B" stroke-width="0.7" opacity="0.5"/>
+    <path d="M20 24 Q31 29 32 38" fill="none" stroke="#2AADA8" stroke-width="0.6" opacity="0.4"/>
+    <ellipse cx="20" cy="18" rx="9" ry="11" fill="url(#eyeGrad)" opacity="0.9"/>
+    <ellipse cx="20" cy="18" rx="5" ry="6" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.6"/>
+  </svg>
+  <svg id="logo-bottom" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="40" cy="55" rx="18" ry="10" fill="rgba(42,173,168,0.3)" stroke="#2AADA8" stroke-width="0.5"/>
+    <path d="M40 10 Q45 25 48 40 Q44 50 40 55 Q36 50 32 40 Q35 25 40 10Z" fill="rgba(42,173,168,0.4)" stroke="#2AADA8" stroke-width="1"/>
+    <ellipse cx="40" cy="54" rx="5" ry="5" fill="#C9A84C" opacity="0.8"/>
+  </svg>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">KaalAurKatha</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#store">Store</a></li>
+    <li><a href="#social">Community</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" style="display:none;position:fixed;top:64px;left:0;right:0;background:rgba(6,10,15,0.98);z-index:899;padding:24px 40px;border-bottom:1px solid rgba(201,168,76,0.15)">
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:20px">
+    <li><a href="#about" onclick="toggleMenu()" style="font-family:'Cinzel',serif;font-size:16px;color:var(--text-muted);text-decoration:none;letter-spacing:2px;text-transform:uppercase">About</a></li>
+    <li><a href="#membership" onclick="toggleMenu()" style="font-family:'Cinzel',serif;font-size:16px;color:var(--text-muted);text-decoration:none;letter-spacing:2px;text-transform:uppercase">Membership</a></li>
+    <li><a href="#store" onclick="toggleMenu()" style="font-family:'Cinzel',serif;font-size:16px;color:var(--text-muted);text-decoration:none;letter-spacing:2px;text-transform:uppercase">Store</a></li>
+    <li><a href="#social" onclick="toggleMenu()" style="font-family:'Cinzel',serif;font-size:16px;color:var(--text-muted);text-decoration:none;letter-spacing:2px;text-transform:uppercase">Community</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">काल और कथा</p>
+    <h1 class="hero-title">KaalAurKatha</h1>
+    <p class="hero-subtitle-deva">समय की गाथा, चित्रों में जीवंत</p>
+    <p class="hero-tagline">Where ancient mythology breathes again — through fire, shadow, and cinematic light.</p>
+    <div class="hero-ctas">
+      <a href="#membership" class="btn-primary">Join the Brotherhood</a>
+      <a href="#store" class="btn-secondary">Explore the Store</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">हमारे बारे में · About</p>
+    <h2 class="section-title">The Vision</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>KaalAurKatha was born from a single belief — that India's ancient epics deserve to be <em>seen</em>, not just read. Every frame we create is a doorway into the world of the Ramayana, the Mahabharata, and the great battles that shaped dharma itself.</p>
+        <p>Using cutting-edge AI cinematography, we are building what ancient artists could only dream of — photorealistic worlds where Ram battles rakshasas in Dandakaranya, where gods descend, and where the past becomes viscerally present.</p>
+        <p class="quote">— धर्मो रक्षति रक्षितः</p>
+      </div>
+      <div class="milestones">
+        <a class="milestone-card" href="https://www.instagram.com/kaalaurkatha?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">
+          <div class="milestone-top">
+            <span class="milestone-num">100K+</span>
+            <span class="milestone-period">Followers · Under 1 Month</span>
+          </div>
+          <p class="milestone-desc">Gained over 100,000 followers on Instagram in under a month — a testament to the power of cinematic mythology.</p>
+          <span class="milestone-link">
+            Visit Instagram
+            <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a class="milestone-card teal-accent" href="https://www.youtube.com/@kathauskaalki" target="_blank" rel="noopener">
+          <div class="milestone-top">
+            <span class="milestone-num">3K+</span>
+            <span class="milestone-period">YouTube Subs · 1 Video</span>
+          </div>
+          <p class="milestone-desc">Crossed 3,000 subscribers on YouTube from a single video upload. The channel is just getting started.</p>
+          <span class="milestone-link">
+            Visit Channel
+            <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a class="milestone-card" href="https://www.youtube.com/watch?v=mdQOTIsjuLo&t=19s" target="_blank" rel="noopener">
+          <div class="milestone-top">
+            <span class="milestone-num">220K+</span>
+            <span class="milestone-period">Views · First Long Video</span>
+          </div>
+          <p class="milestone-desc">Our very first long-form video on the channel crossed 220,000 views — the mythology speaks for itself.</p>
+          <span class="milestone-link">
+            Watch the Video
+            <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div class="section-inner">
+    <p class="section-label">सदस्यता · Membership</p>
+    <h2 class="section-title">Join the Katha</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Become part of the mission. Your support brings the ancient world to life — one frame at a time. All memberships are managed through YouTube.</p>
+    <div class="membership-grid">
+      <div class="membership-card">
+        <span class="tier-badge">Tier I · प्रथम</span>
+        <h3 class="tier-name">Anveshak</h3>
+        <p class="tier-hindi">अन्वेषक · The Seeker</p>
+        <div class="tier-price"><span class="amount">₹59</span><span class="period">/month</span></div>
+        <ul class="tier-perks">
+          <li>Loyalty badge in comments &amp; live chat</li>
+          <li>Early access to new videos</li>
+          <li>Members-only chat rooms</li>
+          <li class="dim">Behind-the-scenes content</li>
+          <li class="dim">Exclusive character sheets</li>
+          <li class="dim">Monthly live Q&amp;A</li>
+        </ul>
+        <a href="https://www.youtube.com/@kathauskaalki/join" class="btn-tier" target="_blank">Join on YouTube</a>
+      </div>
+      <div class="membership-card featured">
+        <span class="tier-badge">Tier II · द्वितीय</span>
+        <h3 class="tier-name">Antardrashta</h3>
+        <p class="tier-hindi">अंतर्द्रष्टा · The Visionary</p>
+        <div class="tier-price"><span class="amount">₹119</span><span class="period">/month</span></div>
+        <ul class="tier-perks">
+          <li>Everything in Anveshak</li>
+          <li>Behind-the-scenes creation process</li>
+          <li>Members-only reels &amp; teasers</li>
+          <li>Early store access &amp; discounts</li>
+          <li>Monthly prompt tip newsletter</li>
+          <li class="dim">Monthly live Q&amp;A</li>
+        </ul>
+        <a href="https://www.youtube.com/@kathauskaalki/join" class="btn-tier featured-btn" target="_blank">Join on YouTube</a>
+      </div>
+      <div class="membership-card">
+        <span class="tier-badge">Tier III · तृतीय</span>
+        <h3 class="tier-name">Kaal Vetta</h3>
+        <p class="tier-hindi">काल वेत्ता · The Knower of Time</p>
+        <div class="tier-price"><span class="amount">₹239</span><span class="period">/month</span></div>
+        <ul class="tier-perks">
+          <li>Everything in Antardrashta</li>
+          <li>Monthly live Q&amp;A with creator</li>
+          <li>Free pack every month from store</li>
+          <li>Name in video credits</li>
+          <li>Direct Discord access</li>
+          <li>Vote on next mythology topic</li>
+        </ul>
+        <a href="https://www.youtube.com/@kathauskaalki/join" class="btn-tier" target="_blank">Join on YouTube</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+<!-- STORE -->
+<section id="store">
+  <div class="section-inner">
+    <p class="section-label">भंडार · The Store</p>
+    <h2 class="section-title">Creator Asset Packs</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Professional-grade prompts, SFX, and templates forged through hundreds of hours of AI filmmaking. Built by a creator, for creators.</p>
+    <div class="store-tabs">
+      <button class="tab-btn active" onclick="filterPacks('all',this)">All Packs</button>
+      <button class="tab-btn" onclick="filterPacks('free',this)">Free</button>
+      <button class="tab-btn" onclick="filterPacks('paid',this)">Paid</button>
+      <button class="tab-btn" onclick="filterPacks('bundle',this)">Bundles</button>
+    </div>
+    <div class="packs-grid" id="packs-grid">
+      <div class="pack-card" data-type="free">
+        <span class="pack-badge free">Free · निःशुल्क</span>
+        <h3 class="pack-name">Dandakaranya Starter</h3>
+        <p class="pack-name-hindi">दंडकारण्य स्टार्टर पैक</p>
+        <p class="pack-desc">Your entry into the world of cinematic AI mythology. Perfect for beginners exploring Higgsfield or Kling.</p>
+        <ul class="pack-items">
+          <li>5 Shri Ram character prompts</li>
+          <li>2 dark forest environment prompts</li>
+          <li>Prompt formula cheat sheet (PDF)</li>
+          <li>Cinematic lighting style guide</li>
+        </ul>
+        <div class="pack-price"><span class="free-label">Free</span></div>
+        <button class="btn-pack free-btn" onclick="openModal('Dandakaranya Starter Pack','free',0)">Download Free</button>
+      </div>
+      <div class="pack-card" data-type="paid">
+        <span class="pack-badge paid">Pack 01</span>
+        <h3 class="pack-name">Deva &amp; Asura Characters</h3>
+        <p class="pack-name-hindi">देव और असुर चरित्र पैक</p>
+        <p class="pack-desc">30+ cinematic character prompts for gods, demons, rakshasas &amp; celestial warriors. Higgsfield &amp; Kling optimized.</p>
+        <ul class="pack-items">
+          <li>30+ detailed character prompts</li>
+          <li>Reference sheet format for consistency</li>
+          <li>Photorealistic 3D + oil painting variants</li>
+          <li>3-part prompt structure templates</li>
+        </ul>
+        <div class="pack-price"><span class="price">₹299</span></div>
+        <button class="btn-pack" onclick="openModal('Deva &amp; Asura Character Pack','paid',299)">Get This Pack</button>
+      </div>
+      <div class="pack-card" data-type="paid">
+        <span class="pack-badge paid">Pack 02</span>
+        <h3 class="pack-name">Mythological SFX Pack</h3>
+        <p class="pack-name-hindi">पौराणिक ध्वनि प्रभाव पैक</p>
+        <p class="pack-desc">50+ royalty-free sound effects crafted for mythological cinematic edits — war, divinity, nature, and battle.</p>
+        <ul class="pack-items">
+          <li>War drums, conch shells, chants</li>
+          <li>Divine ambience &amp; temple sounds</li>
+          <li>Battle clash &amp; arrow whoosh SFX</li>
+          <li>3 Hans Zimmer-style music stems</li>
+          <li>Premiere Pro labeled &amp; ready</li>
+        </ul>
+        <div class="pack-price"><span class="price">₹499</span></div>
+        <button class="btn-pack" onclick="openModal('Mythological SFX Pack','paid',499)">Get This Pack</button>
+      </div>
+      <div class="pack-card" data-type="paid">
+        <span class="pack-badge paid">Pack 03</span>
+        <h3 class="pack-name">Environment &amp; World-Building</h3>
+        <p class="pack-name-hindi">पर्यावरण और लोक-निर्माण पैक</p>
+        <p class="pack-desc">Build immersive mythological worlds. Prompts for forests, palaces, battlefields, heavens &amp; underworlds.</p>
+        <ul class="pack-items">
+          <li>25+ environment &amp; location prompts</li>
+          <li>Day/night/golden-hour variants</li>
+          <li>Weather &amp; atmospheric effects</li>
+          <li>Higgsfield camera movement guide</li>
+        </ul>
+        <div class="pack-price"><span class="price">₹399</span></div>
+        <button class="btn-pack" onclick="openModal('Environment &amp; World-Building Pack','paid',399)">Get This Pack</button>
+      </div>
+      <div class="pack-card" data-type="bundle">
+        <span class="pack-badge bundle">Bundle · सम्पूर्ण</span>
+        <h3 class="pack-name">Full Production Kit</h3>
+        <p class="pack-name-hindi">सम्पूर्ण निर्माण किट</p>
+        <p class="pack-desc">Everything you need to create cinematic mythological AI videos at a professional level.</p>
+        <ul class="pack-items">
+          <li>All 3 prompt packs included</li>
+          <li>SFX pack included</li>
+          <li>Premiere Pro LUT pack (Lumetri presets)</li>
+          <li>2.39:1 cinematic crop templates</li>
+          <li>Noise/grain overlay assets</li>
+          <li>Higgsfield prompt formula PDF guide</li>
+        </ul>
+        <div class="pack-price"><span class="price">₹999</span><span style="font-size:13px;color:var(--text-muted);text-decoration:line-through;margin-left:8px">₹1,497</span></div>
+        <button class="btn-pack" onclick="openModal('Full Production Kit','bundle',999)">Get Everything</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+<!-- COMMUNITY -->
+<section id="social">
+  <div class="section-inner">
+    <p class="section-label">समुदाय · Community</p>
+    <h2 class="section-title">The Yoddha Brotherhood</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Join a growing community of mythology lovers, historians, and AI creators building the future of Indian storytelling.</p>
+    <div class="social-connect">
+      <a class="social-card" href="https://www.instagram.com/kaalaurkatha?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">
+        <h3>Instagram</h3>
+        <p>Follow for daily cinematic mythology reels, teasers, and behind-the-scenes content from our productions. 100K+ followers and growing.</p>
+        <span class="social-tag">
+          @kaalaurkatha
+          <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+      <a class="social-card teal" href="https://www.youtube.com/@kathauskaalki" target="_blank" rel="noopener">
+        <h3>YouTube</h3>
+        <p>Subscribe for full cinematic short films, mythology deep-dives, and member-exclusive content. 220K+ views on our debut video.</p>
+        <span class="social-tag">
+          @kathauskaalki
+          <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <p class="brand-name">KaalAurKatha</p>
+      <span class="brand-deva">काल और कथा — समय की गाथा</span>
+      <p>Bringing ancient India's mythology to life through cinematic AI storytelling. Every frame, a prayer. Every story, a legacy.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#store">Store</a></li>
+        <li><a href="#social">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/kaalaurkatha?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@kathauskaalki" target="_blank">YouTube</a></li>
+        <li><a href="https://www.youtube.com/watch?v=mdQOTIsjuLo&t=19s" target="_blank">First Video</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 KaalAurKatha · All Rights Reserved</p>
+    <p style="font-family:'Noto Sans Devanagari',sans-serif;font-size:11px">धर्मो रक्षति रक्षितः</p>
+  </div>
+</footer>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3 class="modal-title" id="modal-title">Pack Name</h3>
+    <p class="modal-subtitle">Enter your email to receive assets after payment</p>
+    <div class="modal-price" id="modal-price"></div>
+    <label>Your Name</label>
+    <input type="text" id="modal-name" placeholder="Your full name"/>
+    <label>Email Address</label>
+    <input type="email" id="modal-email" placeholder="your@email.com"/>
+    <button class="btn-pay" id="btn-pay-now" onclick="initiatePayment()">Pay with Razorpay</button>
+    <p class="modal-note">Assets will be emailed automatically after payment confirmation.</p>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+/* FEATHER SCROLL */
+const featherEl=document.getElementById('feather-svg');
+const logoBottom=document.getElementById('logo-bottom');
+const logoTop=document.getElementById('logo-top');
+function updateFeather(){
+  const scrollY=window.scrollY;
+  const maxScroll=document.body.scrollHeight-window.innerHeight;
+  const progress=Math.min(Math.max(scrollY/maxScroll,0),1);
+  const trackTop=40;
+  const trackBottom=window.innerHeight-90;
+  const featherTop=trackTop+progress*(trackBottom-trackTop);
+  featherEl.style.top=featherTop+'px';
+  featherEl.style.transform='rotate('+(progress-0.5)*8+'deg)';
+  logoBottom.style.opacity=progress>0.9?0.9:0.3;
+  logoTop.style.opacity=progress<0.1?0.9:0.3;
+}
+window.addEventListener('scroll',updateFeather,{passive:true});
+updateFeather();
+
+/* PARTICLES */
+const pEl=document.getElementById('particles');
+for(let i=0;i<25;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  const size=Math.random()*3+1;
+  const colors=['rgba(201,168,76,0.6)','rgba(42,173,168,0.5)','rgba(240,232,208,0.3)'];
+  p.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(Math.random()*100)+'%;bottom:0;background:'+colors[Math.floor(Math.random()*3)]+';animation-duration:'+(Math.random()*15+10)+'s;animation-delay:'+(Math.random()*10)+'s';
+  pEl.appendChild(p);
+}
+
+/* MOBILE MENU */
+function toggleMenu(){
+  const m=document.getElementById('mobile-menu');
+  m.style.display=m.style.display==='none'?'block':'none';
+}
+
+/* PACK FILTER */
+function filterPacks(type,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pack-card').forEach(card=>{
+    card.style.display=(type==='all'||card.dataset.type===type)?'block':'none';
+  });
+}
+
+/* MODAL */
+let currentPack={};
+function openModal(name,type,price){
+  currentPack={name,type,price};
+  document.getElementById('modal-title').textContent=name;
+  document.getElementById('modal-price').textContent=price===0?'Free — Just your email!':'₹'+price;
+  const btn=document.getElementById('btn-pay-now');
+  btn.textContent=price===0?'Get Free Pack':'Pay with Razorpay';
+  btn.style.background=price===0?'#2AADA8':'#C9A84C';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal-name').value='';
+  document.getElementById('modal-email').value='';
+}
+function initiatePayment(){
+  const name=document.getElementById('modal-name').value.trim();
+  const email=document.getElementById('modal-email').value.trim();
+  if(!name||!email){alert('Please enter your name and email.');return;}
+  if(!/\S+@\S+\.\S+/.test(email)){alert('Please enter a valid email.');return;}
+  if(currentPack.price===0){
+    /* Replace MAKE_FREE_WEBHOOK with your Make.com webhook for free pack delivery */
+    fetch('MAKE_FREE_WEBHOOK_URL',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pack_name:currentPack.name,customer_name:name,customer_email:email,amount:0})}).catch(()=>{});
+    alert('Thank you '+name+'! Your free pack will be sent to '+email+' shortly.');
+    closeModal();
+    return;
+  }
+  /* Replace YOUR_RAZORPAY_KEY_ID with your actual key */
+  const options={
+    key:'YOUR_RAZORPAY_KEY_ID',
+    amount:currentPack.price*100,
+    currency:'INR',
+    name:'KaalAurKatha',
+    description:currentPack.name,
+    prefill:{name,email},
+    theme:{color:'#C9A84C'},
+    handler:function(response){
+      /* Replace MAKE_PAID_WEBHOOK_URL with your Make.com webhook for paid delivery */
+      fetch('MAKE_PAID_WEBHOOK_URL',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({payment_id:response.razorpay_payment_id,pack_name:currentPack.name,customer_name:name,customer_email:email,amount:currentPack.price})}).catch(()=>{});
+      alert('Payment successful! Your assets will be emailed to '+email+' within minutes.');
+      closeModal();
+    }
+  };
+  const rzp=new Razorpay(options);
+  rzp.open();
+}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+</script>
+</body>
+</html>
